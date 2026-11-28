@@ -6,6 +6,7 @@
         <field name="model">snippet.book</field>
         <field name="arch" type="xml">
             <list decoration-danger="stock_status == 'out'" decoration-warning="stock_status == 'low'">
+                <field name="reference" optional="show"/>
                 <field name="name"/>
                 <field name="isbn"/>
                 <field name="author_id"/>
@@ -31,6 +32,8 @@
                     <field name="needs_restock" invisible="1"/>
                     <group>
                         <group>
+                            <!-- Référence donnée par ir.sequence à l'enregistrement -->
+                            <field name="reference"/>
                             <field name="name"/>
                             <field name="isbn"/>
                             <field name="author_id"/>
@@ -56,6 +59,7 @@
         <field name="model">snippet.book</field>
         <field name="arch" type="xml">
             <search>
+                <field name="reference"/>
                 <field name="name"/>
                 <field name="isbn"/>
                 <filter name="needs_restock" string="To Restock" domain="[('needs_restock', '=', True)]"/>
