@@ -31,6 +31,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 14 | Champ calculé **modifiable** (`inverse=`) : prix TTC ↔ prix HT | [models/book.py#L39](odoo_snippets_demo/models/book.py#L39) |
 | 15 | Nom affiché (`_compute_display_name`) + recherche par titre ou ISBN (`_rec_names_search`) | [models/book.py#L136](odoo_snippets_demo/models/book.py#L136) |
 | 16 | **Multi-société** : champ `company_id` + règle d'enregistrement (`ir.rule`) | [models/book.py#L149](odoo_snippets_demo/models/book.py#L149), [règle](odoo_snippets_demo/security/snippet_book_security.xml) |
+| 17 | Référence automatique à la création (`ir.sequence` + surcharge de `create`) | [models/book.py#L156](odoo_snippets_demo/models/book.py#L156), [séquence](odoo_snippets_demo/data/ir_sequence.xml) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -84,6 +85,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 14 | **Editable** computed field (`inverse=`): price incl. VAT ↔ price | [models/book.py#L39](odoo_snippets_demo/models/book.py#L39) |
 | 15 | Display name (`_compute_display_name`) + search by title or ISBN (`_rec_names_search`) | [models/book.py#L136](odoo_snippets_demo/models/book.py#L136) |
 | 16 | **Multi-company**: `company_id` field + record rule (`ir.rule`) | [models/book.py#L149](odoo_snippets_demo/models/book.py#L149), [rule](odoo_snippets_demo/security/snippet_book_security.xml) |
+| 17 | Automatic reference on create (`ir.sequence` + `create` override) | [models/book.py#L156](odoo_snippets_demo/models/book.py#L156), [sequence](odoo_snippets_demo/data/ir_sequence.xml) |
 
 ### Requirements
 

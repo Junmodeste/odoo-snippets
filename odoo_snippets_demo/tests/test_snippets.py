@@ -77,6 +77,18 @@ class TestSnippets(TransactionCase):
         both = self.Book.with_user(user).with_context(allowed_company_ids=[company_a.id, company_b.id])
         self.assertEqual(both.search(domain), self.book | book_b | shared)
 
+    def test_sequence_reference(self):
+        # ir.sequence : référence LIV/xxxxx unique, non recopiée par copy().
+        self.assertRegex(self.book.reference, r"^LIV/\d{5}$")
+        other = self.Book.create({"name": "Allah n'est pas obligé"})
+        self.assertNotEqual(other.reference, self.book.reference)
+        self.assertNotEqual(self.book.copy().reference, self.book.reference)
+        # Référence fournie : gardée telle quelle.
+        self.assertEqual(self.Book.create({"name": "Monnè", "reference": "OLD/1"}).reference, "OLD/1")
+        # Un utilisateur interne (lecture seule sur ir.sequence) crée aussi des livres numérotés.
+        user = new_test_user(self.env, login="snippet_seq", groups="base.group_user")
+        self.assertRegex(self.Book.with_user(user).create({"name": "En attendant"}).reference, r"^LIV/\d{5}$")
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"

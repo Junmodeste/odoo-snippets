@@ -248,3 +248,14 @@ msgstr "Valeur totale :"
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.report_book_stock
 msgid "Value"
 msgstr "Valeur"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__reference
+msgid "Reference"
+msgstr "Référence"
+
+#. module: odoo_snippets_demo
+#. odoo-python
+#: code:addons/odoo_snippets_demo/models/book.py:0
+msgid "New"
+msgstr "Nouveau"
