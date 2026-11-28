@@ -31,6 +31,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 14 | Champ calculé **modifiable** (`inverse=`) : prix TTC ↔ prix HT | [models/book.py#L39](odoo_snippets_demo/models/book.py#L39) |
 | 15 | Nom affiché (`_compute_display_name`) + recherche par titre ou ISBN (`_rec_names_search`) | [models/book.py#L130](odoo_snippets_demo/models/book.py#L130) |
 | 16 | **Multi-société** : champ `company_id` + restriction `ir.access` (ligne sans groupe avec `domain`, ex-`ir.rule`) | [models/book.py#L143](odoo_snippets_demo/models/book.py#L143), [restriction](odoo_snippets_demo/security/ir.access.csv) |
+| 17 | Référence automatique à la création (`ir.sequence` + surcharge de `create`) | [models/book.py#L157](odoo_snippets_demo/models/book.py#L157), [séquence](odoo_snippets_demo/data/ir_sequence.xml) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -86,6 +87,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 14 | **Editable** computed field (`inverse=`): price incl. VAT ↔ price | [models/book.py#L39](odoo_snippets_demo/models/book.py#L39) |
 | 15 | Display name (`_compute_display_name`) + search by title or ISBN (`_rec_names_search`) | [models/book.py#L130](odoo_snippets_demo/models/book.py#L130) |
 | 16 | **Multi-company**: `company_id` field + `ir.access` restriction (row without group, with `domain`; formerly `ir.rule`) | [models/book.py#L143](odoo_snippets_demo/models/book.py#L143), [restriction](odoo_snippets_demo/security/ir.access.csv) |
+| 17 | Automatic reference on create (`ir.sequence` + `create` override) | [models/book.py#L157](odoo_snippets_demo/models/book.py#L157), [sequence](odoo_snippets_demo/data/ir_sequence.xml) |
 
 ### Requirements
 

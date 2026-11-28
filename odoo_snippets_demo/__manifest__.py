@@ -1,7 +1,7 @@
 {
     "name": "Odoo Snippets Demo",
     "summary": "Commented Odoo 20 cheat sheet as an installable module",
-    "version": "20.0.1.2.0",
+    "version": "20.0.1.3.0",
     "category": "Hidden/Tools",
     "license": "LGPL-3",
     "author": "Koffi Modeste Junior",
@@ -10,6 +10,7 @@
     "data": [
         "security/ir.access.csv",
         "data/ir_cron.xml",
+        "data/ir_sequence.xml",
         "views/book_views.xml",
         "views/res_partner_views.xml",
         "wizards/book_restock_wizard_views.xml",

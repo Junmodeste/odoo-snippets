@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate : une mise à jour du module ne remet pas le compteur à zéro -->
+<odoo noupdate="1">
+    <record id="seq_snippet_book" model="ir.sequence">
+        <field name="name">Snippets: book reference</field>
+        <field name="code">snippet.book</field>
+        <field name="prefix">LIV/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

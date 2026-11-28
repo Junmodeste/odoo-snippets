@@ -146,3 +146,20 @@ class SnippetBook(models.Model):
     # une ligne de security/ir.access.csv sans groupe, avec un `domain` : elle
     # filtre les livres sur les sociétés actives de l'utilisateur (`company_ids`).
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company, index=True)
+
+    # --- Référence automatique (ir.sequence) à la création -------------------
+    # La séquence `snippet.book` (data/ir_sequence.xml) donne LIV/00001,
+    # LIV/00002… Elle est globale (sans société) : avec l'exemple 16, toutes
+    # les sociétés partagent la même numérotation. `with_company` choisirait
+    # une séquence propre à la société du livre s'il en existait une.
+    reference = fields.Char(readonly=True, copy=False, index=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get("reference"):
+                vals["reference"] = (
+                    self.env["ir.sequence"].with_company(vals.get("company_id")).next_by_code("snippet.book")
+                    or _("New")
+                )
+        return super().create(vals_list)
