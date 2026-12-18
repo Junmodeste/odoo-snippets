@@ -32,6 +32,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 15 | Nom affiché (`_compute_display_name`) + recherche par titre ou ISBN (`_rec_names_search`) | [models/book.py#L130](odoo_snippets_demo/models/book.py#L130) |
 | 16 | **Multi-société** : champ `company_id` + restriction `ir.access` (ligne sans groupe avec `domain`, ex-`ir.rule`) | [models/book.py#L143](odoo_snippets_demo/models/book.py#L143), [restriction](odoo_snippets_demo/security/ir.access.csv) |
 | 17 | Référence automatique à la création (`ir.sequence` + surcharge de `create`) | [models/book.py#L157](odoo_snippets_demo/models/book.py#L157), [séquence](odoo_snippets_demo/data/ir_sequence.xml) |
+| 18 | Statistiques en base avec `_read_group` (`GROUP BY`, `having`, tri sur un agrégat) | [models/book.py#L167](odoo_snippets_demo/models/book.py#L167) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -88,6 +89,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 15 | Display name (`_compute_display_name`) + search by title or ISBN (`_rec_names_search`) | [models/book.py#L130](odoo_snippets_demo/models/book.py#L130) |
 | 16 | **Multi-company**: `company_id` field + `ir.access` restriction (row without group, with `domain`; formerly `ir.rule`) | [models/book.py#L143](odoo_snippets_demo/models/book.py#L143), [restriction](odoo_snippets_demo/security/ir.access.csv) |
 | 17 | Automatic reference on create (`ir.sequence` + `create` override) | [models/book.py#L157](odoo_snippets_demo/models/book.py#L157), [sequence](odoo_snippets_demo/data/ir_sequence.xml) |
+| 18 | Database statistics with `_read_group` (`GROUP BY`, `having`, sort on an aggregate) | [models/book.py#L167](odoo_snippets_demo/models/book.py#L167) |
 
 ### Requirements
 

@@ -259,3 +259,9 @@ msgstr "Référence"
 #: code:addons/odoo_snippets_demo/models/book.py:0
 msgid "New"
 msgstr "Nouveau"
+
+#. module: odoo_snippets_demo
+#. odoo-python
+#: code:addons/odoo_snippets_demo/models/book.py:0
+msgid "No author"
+msgstr "Sans auteur"

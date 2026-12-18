@@ -89,6 +89,39 @@ class TestSnippets(TransactionCase):
         user = new_test_user(self.env, login="snippet_seq", groups="base.group_user")
         self.assertRegex(self.Book.with_user(user).create({"name": "En attendant"}).reference, r"^LIV/\d{5}$")
 
+    def test_read_group_stats(self):
+        kourouma = self.env["res.partner"].create({"name": "Ahmadou Kourouma"})
+        ba = self.env["res.partner"].create({"name": "Mariama Bâ"})
+        self.book.author_id = kourouma  # 3 × 5000
+        self.Book.create({"name": "Monnè", "author_id": kourouma.id, "price": 4000, "quantity": 2})
+        self.Book.create({"name": "Une si longue lettre", "author_id": ba.id, "price": 3500, "quantity": 2})
+        stats = self.Book.get_stock_by_author()
+        authors = [s["author"] for s in stats]
+        by_author = dict(zip(authors, stats))
+        self.assertEqual(
+            by_author["Ahmadou Kourouma"],
+            {"author": "Ahmadou Kourouma", "books": 2, "quantity": 5, "value": 23000},
+        )
+        self.assertEqual(by_author["Mariama Bâ"]["value"], 7000)
+        # Trié par valeur décroissante (order="total_value:sum desc").
+        self.assertLess(authors.index("Ahmadou Kourouma"), authors.index("Mariama Bâ"))
+        # having : seuls les auteurs d'au moins 2 livres.
+        authors_2 = [s["author"] for s in self.Book.get_stock_by_author(min_books=2)]
+        self.assertIn("Ahmadou Kourouma", authors_2)
+        self.assertNotIn("Mariama Bâ", authors_2)
+        # Les règles s'appliquent : un livre d'une autre société n'est pas compté.
+        company_b = self.env["res.company"].create({"name": "Société B"})
+        self.Book.create({"name": "Livre B", "author_id": ba.id, "quantity": 1, "company_id": company_b.id})
+        user = new_test_user(self.env, login="snippet_stats", groups="base.group_user")
+        user_stats = {s["author"]: s for s in self.Book.with_user(user).get_stock_by_author()}
+        self.assertEqual(user_stats["Mariama Bâ"]["books"], 1)
+        # Groupe vide (livre sans auteur) : libellé traduit.
+        self.Book.create({"name": "Anonyme"})
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env["ir.module.module"]._load_module_terms(["odoo_snippets_demo"], ["fr_FR"])
+        authors_fr = [s["author"] for s in self.Book.with_context(lang="fr_FR").get_stock_by_author()]
+        self.assertIn("Sans auteur", authors_fr)
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"
