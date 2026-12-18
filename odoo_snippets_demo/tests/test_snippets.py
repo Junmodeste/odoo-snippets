@@ -121,6 +121,18 @@ class TestSnippets(TransactionCase):
         authors_fr = [s["author"] for s in self.Book.with_context(lang="fr_FR").get_stock_by_author()]
         self.assertIn("Sans auteur", authors_fr)
 
+    def test_pivot_graph_views(self):
+        action = self.env.ref("odoo_snippets_demo.snippet_book_action")
+        self.assertEqual(action.view_mode.split(","), ["list", "form", "pivot", "graph"])
+        views = self.Book.get_views([(False, "pivot"), (False, "graph")])["views"]
+        self.assertIn('name="total_value"', views["pivot"]["arch"])
+        self.assertIn('type="bar"', views["graph"]["arch"])
+        # Ce que la vue pivot affiche : somme par auteur, calculée en base.
+        author = self.env["res.partner"].create({"name": "Véronique Tadjo"})
+        self.book.author_id = author
+        groups = self.Book._read_group([("author_id", "=", author.id)], ["author_id"], ["total_value:sum"])
+        self.assertEqual(groups, [(author, 15000)])
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"

@@ -265,3 +265,13 @@ msgstr "Nouveau"
 #: code:addons/odoo_snippets_demo/models/book.py:0
 msgid "No author"
 msgstr "Sans auteur"
+
+#. module: odoo_snippets_demo
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_pivot
+msgid "Stock by author"
+msgstr "Stock par auteur"
+
+#. module: odoo_snippets_demo
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_graph
+msgid "Stock value by author"
+msgstr "Valeur du stock par auteur"
