@@ -33,6 +33,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 16 | **Multi-société** : champ `company_id` + règle d'enregistrement (`ir.rule`) | [models/book.py#L149](odoo_snippets_demo/models/book.py#L149), [règle](odoo_snippets_demo/security/snippet_book_security.xml) |
 | 17 | Référence automatique à la création (`ir.sequence` + surcharge de `create`) | [models/book.py#L156](odoo_snippets_demo/models/book.py#L156), [séquence](odoo_snippets_demo/data/ir_sequence.xml) |
 | 18 | Statistiques en base avec `_read_group` (`GROUP BY`, `having`, tri sur un agrégat) | [models/book.py#L173](odoo_snippets_demo/models/book.py#L173) |
+| 19 | Vues d'analyse **pivot** et **graphe** (mesures, regroupement, `sample`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -88,6 +89,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 16 | **Multi-company**: `company_id` field + record rule (`ir.rule`) | [models/book.py#L149](odoo_snippets_demo/models/book.py#L149), [rule](odoo_snippets_demo/security/snippet_book_security.xml) |
 | 17 | Automatic reference on create (`ir.sequence` + `create` override) | [models/book.py#L156](odoo_snippets_demo/models/book.py#L156), [sequence](odoo_snippets_demo/data/ir_sequence.xml) |
 | 18 | Database statistics with `_read_group` (`GROUP BY`, `having`, sort on an aggregate) | [models/book.py#L173](odoo_snippets_demo/models/book.py#L173) |
+| 19 | **Pivot** and **graph** analysis views (measures, grouping, `sample`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 
 ### Requirements
 
