@@ -169,3 +169,30 @@ class SnippetBook(models.Model):
                     or _("New")
                 )
         return super().create(vals_list)
+
+    # --- Statistiques en base avec _read_group (GROUP BY) --------------------
+    # `_read_group(domain, groupby, aggregates, having, order)` calcule les
+    # agrégats dans PostgreSQL au lieu de lire chaque livre en Python, et
+    # applique les droits et les règles d'enregistrement (exemple 16).
+    # Il renvoie des tuples : valeurs des groupes puis agrégats, dans l'ordre
+    # demandé ; un groupe many2one arrive en enregistrement (vide = sans auteur).
+    # `__count` compte les lignes ; `having` filtre sur les agrégats.
+    # Méthode publique : appelable en XML-RPC (voir scripts/xmlrpc_client.py).
+    @api.model
+    def get_stock_by_author(self, min_books=1):
+        groups = self._read_group(
+            [],
+            groupby=["author_id"],
+            aggregates=["__count", "quantity:sum", "total_value:sum"],
+            having=[("__count", ">=", int(min_books))],
+            order="total_value:sum desc",
+        )
+        return [
+            {
+                "author": author.display_name or _("No author"),
+                "books": count,
+                "quantity": quantity,
+                "value": value,
+            }
+            for author, count, quantity, value in groups
+        ]
