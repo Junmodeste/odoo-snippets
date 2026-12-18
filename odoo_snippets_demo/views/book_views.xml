@@ -72,9 +72,35 @@
         </field>
     </record>
 
+    <!-- Vues d'analyse : agrégats calculés en base (GROUP BY), comme _read_group.
+         Seuls les champs STOCKÉS se regroupent ou se mesurent (pas stock_status).
+         Une mesure Float/Integer est sommée par défaut (aggregator="sum"). -->
+    <record id="snippet_book_view_pivot" model="ir.ui.view">
+        <field name="name">snippet.book.pivot</field>
+        <field name="model">snippet.book</field>
+        <field name="arch" type="xml">
+            <pivot string="Stock by author" sample="1">
+                <field name="author_id" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="total_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="snippet_book_view_graph" model="ir.ui.view">
+        <field name="name">snippet.book.graph</field>
+        <field name="model">snippet.book</field>
+        <field name="arch" type="xml">
+            <graph string="Stock value by author" type="bar" sample="1">
+                <field name="author_id"/>
+                <field name="total_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
     <record id="snippet_book_action" model="ir.actions.act_window">
         <field name="name">Books</field>
         <field name="res_model">snippet.book</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
     </record>
 </odoo>
