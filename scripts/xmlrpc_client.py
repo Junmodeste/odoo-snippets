@@ -38,5 +38,8 @@ print(books)
 call("snippet.book", "write", [book_id], {"quantity": 20})
 # Compter
 print("Livres :", call("snippet.book", "search_count", []))
+# Appeler une méthode publique du modèle (exemple 18 : statistiques par auteur)
+for row in call("snippet.book", "get_stock_by_author", min_books=1):
+    print(f"{row['author']} : {row['books']} livre(s), valeur {row['value']:.0f}")
 # Supprimer
 call("snippet.book", "unlink", [book_id])
