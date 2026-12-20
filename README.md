@@ -35,6 +35,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 18 | Statistiques en base avec `_read_group` (`GROUP BY`, `having`, tri sur un agrégat) | [models/book.py#L167](odoo_snippets_demo/models/book.py#L167) |
 | 19 | Vues d'analyse **pivot** et **graphe** (mesures, regroupement, `sample`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 | 20 | **Archivage** (champ `active`, `action_archive`, ruban, filtre, `active_test=False`) | [models/book.py#L194](odoo_snippets_demo/models/book.py#L194), [vue](odoo_snippets_demo/views/book_views.xml) |
+| 21 | **Bouton intelligent** : bouton `type="object"` qui renvoie une action, compteur calculé avec `_read_group` | [models/book.py#L204](odoo_snippets_demo/models/book.py#L204), [vue](odoo_snippets_demo/views/book_views.xml) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -94,6 +95,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 18 | Database statistics with `_read_group` (`GROUP BY`, `having`, sort on an aggregate) | [models/book.py#L167](odoo_snippets_demo/models/book.py#L167) |
 | 19 | **Pivot** and **graph** analysis views (measures, grouping, `sample`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 | 20 | **Archiving** (`active` field, `action_archive`, ribbon, filter, `active_test=False`) | [models/book.py#L194](odoo_snippets_demo/models/book.py#L194), [view](odoo_snippets_demo/views/book_views.xml) |
+| 21 | **Smart button**: `type="object"` button returning an action, counter computed with `_read_group` | [models/book.py#L204](odoo_snippets_demo/models/book.py#L204), [view](odoo_snippets_demo/views/book_views.xml) |
 
 ### Requirements
 
