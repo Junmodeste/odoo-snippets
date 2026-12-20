@@ -286,3 +286,19 @@ msgstr "Actif"
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_search
 msgid "Archived"
 msgstr "Archivé"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__author_book_count
+msgid "Author Book Count"
+msgstr "Nombre de livres de l'auteur"
+
+#. module: odoo_snippets_demo
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_form
+msgid "Author's books"
+msgstr "Livres de l'auteur"
+
+#. module: odoo_snippets_demo
+#. odoo-python
+#: code:addons/odoo_snippets_demo/models/book.py:0
+msgid "Books by %s"
+msgstr "Livres de %s"

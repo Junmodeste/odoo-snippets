@@ -206,3 +206,31 @@ class SnippetBook(models.Model):
     # Les contraintes SQL (exemple 5) comptent aussi les livres archivés :
     # un ISBN archivé bloque toujours un nouveau livre avec le même ISBN.
     active = fields.Boolean(default=True)
+
+    # --- Bouton intelligent : bouton `type="object"` qui renvoie une action ---
+    # Le bouton du formulaire appelle la méthode Python du même nom ; si elle
+    # renvoie un dictionnaire d'action, le client web l'ouvre (ici la liste des
+    # livres du même auteur). Le compteur affiché sur le bouton est calculé
+    # en UNE requête pour tous les livres avec _read_group (pas de
+    # search_count par livre, qui ferait une requête par enregistrement).
+    author_book_count = fields.Integer(compute="_compute_author_book_count")
+
+    @api.depends("author_id")
+    def _compute_author_book_count(self):
+        counts = dict(
+            self._read_group([("author_id", "in", self.author_id.ids)], ["author_id"], ["__count"])
+        )
+        for book in self:
+            book.author_book_count = counts.get(book.author_id, 0)
+
+    def action_view_author_books(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Books by %s", self.author_id.display_name),
+            "res_model": "snippet.book",
+            "view_mode": "list,form",
+            "domain": [("author_id", "=", self.author_id.id)],
+            # default_author_id : un livre créé depuis cette liste reçoit l'auteur.
+            "context": {"default_author_id": self.author_id.id},
+        }
