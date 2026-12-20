@@ -275,3 +275,14 @@ msgstr "Stock par auteur"
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_graph
 msgid "Stock value by author"
 msgstr "Valeur du stock par auteur"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: odoo_snippets_demo
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_form
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_search
+msgid "Archived"
+msgstr "Archivé"
