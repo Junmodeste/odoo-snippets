@@ -196,3 +196,13 @@ class SnippetBook(models.Model):
             }
             for author, count, quantity, value in groups
         ]
+
+    # --- Archivage (champ `active`) ------------------------------------------
+    # Un champ nommé `active` suffit : `action_archive()` / `action_unarchive()`
+    # existent déjà sur tous les modèles et le menu « Action » propose
+    # Archiver / Désarchiver. Un livre archivé disparaît PARTOUT par défaut :
+    # search(), name_search, _read_group (exemple 18), l'action planifiée
+    # (exemple 7). Pour le voir quand même : with_context(active_test=False).
+    # Les contraintes SQL (exemple 5) comptent aussi les livres archivés :
+    # un ISBN archivé bloque toujours un nouveau livre avec le même ISBN.
+    active = fields.Boolean(default=True)

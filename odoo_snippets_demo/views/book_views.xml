@@ -25,6 +25,9 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <!-- Ruban affiché sur un livre archivé (champ active) -->
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
                     <!-- Attributs directs invisible / readonly (plus de attrs/states) -->
                     <div class="alert alert-warning" role="alert" invisible="not needs_restock">
                         This book needs to be restocked.
@@ -67,6 +70,9 @@
                 <!-- Filtres sur un champ calculé non stocké (méthode search=) -->
                 <filter name="out_of_stock" string="Out of stock" domain="[('stock_status', '=', 'out')]"/>
                 <filter name="low_stock" string="Low stock" domain="[('stock_status', '=', 'low')]"/>
+                <separator/>
+                <!-- Livres archivés : le filtre remplace le active=True implicite -->
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_author" string="Author" context="{'group_by': 'author_id'}"/>
             </search>
         </field>
