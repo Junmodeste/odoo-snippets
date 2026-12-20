@@ -25,6 +25,14 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <!-- Bouton intelligent : type="object" appelle la méthode
+                         Python, qui renvoie l'action à ouvrir -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_author_books" type="object" class="oe_stat_button"
+                                icon="fa-book" invisible="not author_id">
+                            <field name="author_book_count" widget="statinfo" string="Author's books"/>
+                        </button>
+                    </div>
                     <!-- Ruban affiché sur un livre archivé (champ active) -->
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>

@@ -155,6 +155,28 @@ class TestSnippets(TransactionCase):
         self.book.action_unarchive()
         self.assertIn(self.book, self.Book.search([("author_id", "=", author.id)]))
 
+    def test_smart_button_action(self):
+        author = self.env["res.partner"].create({"name": "Aminata Sow Fall"})
+        self.book.author_id = author
+        other = self.Book.create({"name": "La Grève des bàttu", "author_id": author.id})
+        lonely = self.Book.create({"name": "Sans auteur"})
+        self.assertEqual((self.book | other | lonely).mapped("author_book_count"), [2, 2, 0])
+        # Le bouton renvoie une action : la liste des livres de l'auteur.
+        action = self.book.action_view_author_books()
+        self.assertEqual(action["res_model"], "snippet.book")
+        self.assertEqual(self.Book.search(action["domain"]), self.book | other)
+        # Un livre créé depuis cette liste reçoit l'auteur par défaut.
+        created = self.Book.with_context(action["context"]).create({"name": "L'Appel des arènes"})
+        self.assertEqual(created.author_id, author)
+        # Le bouton est bien dans le formulaire (masqué sans auteur).
+        arch = self.Book.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn('name="action_view_author_books"', arch)
+        # Titre de l'action traduit.
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env["ir.module.module"]._load_module_terms(["odoo_snippets_demo"], ["fr_FR"])
+        action_fr = self.book.with_context(lang="fr_FR").action_view_author_books()
+        self.assertEqual(action_fr["name"], "Livres de Aminata Sow Fall")
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"
