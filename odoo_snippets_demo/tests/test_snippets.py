@@ -133,6 +133,28 @@ class TestSnippets(TransactionCase):
         groups = self.Book._read_group([("author_id", "=", author.id)], ["author_id"], ["total_value:sum"])
         self.assertEqual(groups, [(author, 15000)])
 
+    def test_archive(self):
+        author = self.env["res.partner"].create({"name": "Bernard Dadié"})
+        self.book.write({"author_id": author.id, "isbn": "9782708701389"})
+        other = self.Book.create({"name": "Climbié", "author_id": author.id, "quantity": 1})
+        self.book.action_archive()
+        self.assertFalse(self.book.active)
+        # Archivé : invisible pour search, name_search et _read_group.
+        self.assertNotIn(self.book, self.Book.search([("author_id", "=", author.id)]))
+        self.assertFalse(self.Book.name_search("Soleils"))
+        stats = {s["author"]: s for s in self.Book.get_stock_by_author()}
+        self.assertEqual(stats["Bernard Dadié"]["books"], 1)
+        # active_test=False : les livres archivés reviennent.
+        all_books = self.Book.with_context(active_test=False).search([("author_id", "=", author.id)])
+        self.assertEqual(all_books, self.book | other)
+        # Le filtre « Archivé » de la vue de recherche.
+        self.assertEqual(self.Book.search([("active", "=", False), ("author_id", "=", author.id)]), self.book)
+        # La contrainte UNIQUE(isbn) compte aussi les livres archivés.
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError), self.cr.savepoint():
+            self.Book.create({"name": "Doublon", "isbn": "9782708701389"})
+        self.book.action_unarchive()
+        self.assertIn(self.book, self.Book.search([("author_id", "=", author.id)]))
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"
