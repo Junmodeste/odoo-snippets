@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action serveur : binding_model_id l'ajoute au menu « Action » de la
+         liste et du formulaire. Le code tourne avec les droits de
+         l'utilisateur : `records` = lignes cochées, `model` = modèle vide.
+         Sans variable `action` en retour, la vue se recharge simplement ;
+         pour ouvrir une fenêtre : action = records.ma_methode() -->
+    <record id="snippet_book_action_discontinue" model="ir.actions.server">
+        <field name="name">Mark as discontinued</field>
+        <field name="model_id" ref="model_snippet_book"/>
+        <field name="binding_model_id" ref="model_snippet_book"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records.action_discontinue()</field>
+    </record>
+</odoo>

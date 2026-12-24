@@ -9,6 +9,7 @@
     "depends": ["base", "web"],
     "data": [
         "security/ir.access.csv",
+        "data/ir_actions_server.xml",
         "data/ir_cron.xml",
         "data/ir_sequence.xml",
         "views/book_views.xml",

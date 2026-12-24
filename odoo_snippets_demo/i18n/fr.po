@@ -308,3 +308,29 @@ msgstr "Livres de %s"
 #: code:addons/odoo_snippets_demo/models/book.py:0
 msgid "Books still in stock cannot be deleted: %s. Archive them instead."
 msgstr "Impossible de supprimer des livres encore en stock : %s. Archivez-les plutôt."
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__state
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields.selection,name:odoo_snippets_demo.selection__snippet_book__state__available
+msgid "Available"
+msgstr "Disponible"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields.selection,name:odoo_snippets_demo.selection__snippet_book__state__to_order
+msgid "To order"
+msgstr "À commander"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields.selection,name:odoo_snippets_demo.selection__snippet_book__state__discontinued
+msgid "Discontinued"
+msgstr "Arrêté"
+
+#. module: odoo_snippets_demo
+#: model:ir.actions.server,name:odoo_snippets_demo.snippet_book_action_discontinue
+msgid "Mark as discontinued"
+msgstr "Marquer comme arrêté"
