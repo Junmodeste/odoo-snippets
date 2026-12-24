@@ -2,4 +2,5 @@
 <odoo>
     <menuitem id="snippet_menu_root" name="Snippets" web_icon="odoo_snippets_demo,static/description/icon.png"/>
     <menuitem id="snippet_book_menu" name="Books" parent="snippet_menu_root" action="snippet_book_action"/>
+    <menuitem id="snippet_author_report_menu" name="Author Statistics" parent="snippet_menu_root" action="snippet_author_report_action"/>
 </odoo>

@@ -13,6 +13,7 @@
         "data/ir_actions_server.xml",
         "data/ir_cron.xml",
         "data/ir_sequence.xml",
+        "views/author_report_views.xml",
         "views/book_views.xml",
         "views/res_partner_views.xml",
         "wizards/book_restock_wizard_views.xml",

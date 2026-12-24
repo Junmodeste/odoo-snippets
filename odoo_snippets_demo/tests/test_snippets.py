@@ -228,6 +228,35 @@ class TestSnippets(TransactionCase):
         )
         self.assertEqual(list(counts.values()), [{"available": 1, "to_order": 2, "discontinued": 0}])
 
+    def test_sql_view_report(self):
+        author = self.env["res.partner"].create({"name": "Tanella Boni"})
+        self.book.author_id = author  # 3 x 5000
+        second = self.Book.create({"name": "Matins de couvre-feu", "author_id": author.id, "price": 1000, "quantity": 2})
+        archived = self.Book.create({"name": "Archivé", "author_id": author.id, "quantity": 9, "active": False})
+        company_b = self.env["res.company"].create({"name": "Société B"})
+        self.Book.create({"name": "Livre B", "author_id": author.id, "quantity": 7, "company_id": company_b.id})
+        # Deux fans du même livre : le stock ne doit pas être compté deux fois.
+        self.env["res.partner"].create([
+            {"name": "Fan 1", "favorite_book_id": self.book.id},
+            {"name": "Fan 2", "favorite_book_id": self.book.id},
+            {"name": "Fan 3", "favorite_book_id": second.id},
+        ])
+        user = new_test_user(self.env, login="snippet_report", groups="base.group_user")
+        self.env.invalidate_all()
+        Report = self.env["snippet.author.report"].with_user(user)
+        # La règle multi-société masque la ligne de la société B.
+        report = Report.search([("author_id", "=", author.id)])
+        self.assertRecordValues(report, [{
+            "company_id": self.env.company.id, "book_count": 2, "quantity": 5, "total_value": 17000, "fan_count": 3,
+        }])
+        self.assertIsInstance(report.fan_count, int)
+        # _depends : un changement encore en attente est écrit avant la lecture.
+        archived.active = True
+        self.assertTrue(Report.search([("author_id", "=", author.id), ("quantity", "=", 14)]))
+        # Lecture seule, même par les droits d'accès.
+        with self.assertRaises(AccessError):
+            report.write({"quantity": 0})
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"

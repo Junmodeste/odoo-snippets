@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Modèle sur vue SQL : lecture seule, donc create/edit/delete masqués -->
+    <record id="snippet_author_report_view_list" model="ir.ui.view">
+        <field name="name">snippet.author.report.list</field>
+        <field name="model">snippet.author.report</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="author_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="book_count" sum="Total"/>
+                <field name="quantity" sum="Total"/>
+                <field name="total_value" sum="Total"/>
+                <field name="fan_count" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="snippet_author_report_action" model="ir.actions.act_window">
+        <field name="name">Author Statistics</field>
+        <field name="res_model">snippet.author.report</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
