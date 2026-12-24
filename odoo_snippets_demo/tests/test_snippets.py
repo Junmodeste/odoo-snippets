@@ -1,3 +1,6 @@
+import json
+
+from lxml import etree
 from psycopg2 import IntegrityError
 
 from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG
@@ -124,7 +127,7 @@ class TestSnippets(TransactionCase):
 
     def test_pivot_graph_views(self):
         action = self.env.ref("odoo_snippets_demo.snippet_book_action")
-        self.assertEqual(action.view_mode.split(","), ["list", "form", "pivot", "graph"])
+        self.assertEqual(action.view_mode.split(","), ["list", "kanban", "form", "pivot", "graph"])
         views = self.Book.get_views([(False, "pivot"), (False, "graph")])["views"]
         self.assertIn('name="total_value"', views["pivot"]["arch"])
         self.assertIn('type="bar"', views["graph"]["arch"])
@@ -205,6 +208,24 @@ class TestSnippets(TransactionCase):
             active_model="snippet.book", active_ids=books.ids, active_id=self.book.id,
         ).run()
         self.assertEqual(books.mapped("state"), ["discontinued", "discontinued"])
+
+    def test_kanban_progressbar(self):
+        author = self.env["res.partner"].create({"name": "Werewere Liking"})
+        self.book.author_id = author
+        self.Book.create([
+            {"name": "Orphée-Dafric", "author_id": author.id, "state": "to_order"},
+            {"name": "Elle sera de jaspe", "author_id": author.id, "state": "to_order"},
+        ])
+        arch = etree.fromstring(self.Book.get_views([(False, "kanban")])["views"]["kanban"]["arch"])
+        bar = arch.find("progressbar")
+        colors = json.loads(bar.get("colors"))
+        # Une couleur par valeur du champ, sinon les livres restants ne sont pas comptés.
+        self.assertEqual(set(colors), set(dict(self.Book._fields["state"].selection)))
+        # Même appel que le client web pour remplir les barres.
+        counts = self.Book.read_progress_bar(
+            [("author_id", "=", author.id)], "author_id", {"field": bar.get("field"), "colors": colors},
+        )
+        self.assertEqual(list(counts.values()), [{"available": 1, "to_order": 2, "discontinued": 0}])
 
     def test_onchange(self):
         with Form(self.Book) as form:

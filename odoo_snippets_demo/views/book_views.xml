@@ -71,6 +71,35 @@
         </field>
     </record>
 
+    <!-- Vue kanban groupée par auteur. La barre de progression compte les livres
+         par valeur de `state` et additionne `sum_field` en haut de la colonne.
+         Le champ de <progressbar> doit être STOCKÉ (GROUP BY en base) :
+         stock_status, calculé non stocké, ne marcherait pas.
+         records_draggable="0" : glisser une carte changerait l'auteur du livre. -->
+    <record id="snippet_book_view_kanban" model="ir.ui.view">
+        <field name="name">snippet.book.kanban</field>
+        <field name="model">snippet.book</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="author_id" records_draggable="0" sample="1">
+                <progressbar field="state" sum_field="total_value"
+                             colors='{"available": "success", "to_order": "warning", "discontinued": "danger"}'/>
+                <templates>
+                    <!-- Odoo 18+ : gabarit "card" (avant : "kanban-box") -->
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="isbn"/>
+                        <div>In stock: <field name="quantity"/></div>
+                        <footer class="pt-1">
+                            <field name="state" widget="badge" decoration-success="state == 'available'"
+                                   decoration-warning="state == 'to_order'" decoration-danger="state == 'discontinued'"/>
+                            <field name="total_value" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
     <record id="snippet_book_view_search" model="ir.ui.view">
         <field name="name">snippet.book.search</field>
         <field name="model">snippet.book</field>
@@ -122,6 +151,6 @@
     <record id="snippet_book_action" model="ir.actions.act_window">
         <field name="name">Books</field>
         <field name="res_model">snippet.book</field>
-        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
     </record>
 </odoo>
