@@ -334,3 +334,8 @@ msgstr "Arrêté"
 #: model:ir.actions.server,name:odoo_snippets_demo.snippet_book_action_discontinue
 msgid "Mark as discontinued"
 msgstr "Marquer comme arrêté"
+
+#. module: odoo_snippets_demo
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_kanban
+msgid "In stock:"
+msgstr "En stock :"
