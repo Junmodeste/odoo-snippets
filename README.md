@@ -39,6 +39,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 22 | **Interdire une suppression** (`@api.ondelete`), sans bloquer la désinstallation du module | [models/book.py#L232](odoo_snippets_demo/models/book.py#L232) |
 | 23 | **Action serveur** dans le menu *Action* (`ir.actions.server`, `binding_model_id`) | [data/ir_actions_server.xml](odoo_snippets_demo/data/ir_actions_server.xml), [méthode](odoo_snippets_demo/models/book.py#L249) |
 | 24 | Vue **kanban** groupée, avec barre de progression (`<progressbar>`, `sum_field`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
+| 25 | Modèle en lecture seule sur une **vue SQL** (`_auto = False`, `init()`, règle multi-société) | [models/author_report.py](odoo_snippets_demo/models/author_report.py), [vue](odoo_snippets_demo/views/author_report_views.xml) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -102,6 +103,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 22 | **Preventing deletion** (`@api.ondelete`) without blocking module uninstall | [models/book.py#L232](odoo_snippets_demo/models/book.py#L232) |
 | 23 | **Server action** in the *Action* menu (`ir.actions.server`, `binding_model_id`) | [data/ir_actions_server.xml](odoo_snippets_demo/data/ir_actions_server.xml), [method](odoo_snippets_demo/models/book.py#L249) |
 | 24 | Grouped **kanban** view with a progress bar (`<progressbar>`, `sum_field`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
+| 25 | Read-only model on a **SQL view** (`_auto = False`, `init()`, multi-company rule) | [models/author_report.py](odoo_snippets_demo/models/author_report.py), [view](odoo_snippets_demo/views/author_report_views.xml) |
 
 ### Requirements
 
