@@ -37,6 +37,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 20 | **Archivage** (champ `active`, `action_archive`, ruban, filtre, `active_test=False`) | [models/book.py#L200](odoo_snippets_demo/models/book.py#L200), [vue](odoo_snippets_demo/views/book_views.xml) |
 | 21 | **Bouton intelligent** : bouton `type="object"` qui renvoie une action, compteur calculé avec `_read_group` | [models/book.py#L210](odoo_snippets_demo/models/book.py#L210), [vue](odoo_snippets_demo/views/book_views.xml) |
 | 22 | **Interdire une suppression** (`@api.ondelete`), sans bloquer la désinstallation du module | [models/book.py#L238](odoo_snippets_demo/models/book.py#L238) |
+| 23 | **Action serveur** dans le menu *Action* (`ir.actions.server`, `binding_model_id`) | [data/ir_actions_server.xml](odoo_snippets_demo/data/ir_actions_server.xml), [méthode](odoo_snippets_demo/models/book.py#L255) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -96,6 +97,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 20 | **Archiving** (`active` field, `action_archive`, ribbon, filter, `active_test=False`) | [models/book.py#L200](odoo_snippets_demo/models/book.py#L200), [view](odoo_snippets_demo/views/book_views.xml) |
 | 21 | **Smart button**: `type="object"` button returning an action, counter computed with `_read_group` | [models/book.py#L210](odoo_snippets_demo/models/book.py#L210), [view](odoo_snippets_demo/views/book_views.xml) |
 | 22 | **Preventing deletion** (`@api.ondelete`) without blocking module uninstall | [models/book.py#L238](odoo_snippets_demo/models/book.py#L238) |
+| 23 | **Server action** in the *Action* menu (`ir.actions.server`, `binding_model_id`) | [data/ir_actions_server.xml](odoo_snippets_demo/data/ir_actions_server.xml), [method](odoo_snippets_demo/models/book.py#L255) |
 
 ### Requirements
 

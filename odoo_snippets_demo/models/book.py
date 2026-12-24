@@ -251,3 +251,18 @@ class SnippetBook(models.Model):
                     ", ".join(in_stock.mapped("display_name")),
                 )
             )
+
+    # --- Action serveur dans le menu « Action » (data/ir_actions_server.xml) -
+    # L'action appelle cette méthode sur les livres cochés dans la liste
+    # (`records`). Elle fixe l'état, elle ne l'inverse pas : la relancer sur
+    # une sélection mixte donne toujours le même résultat.
+    state = fields.Selection(
+        [("available", "Available"), ("to_order", "To order"), ("discontinued", "Discontinued")],
+        string="Status",
+        default="available",
+        required=True,
+        index=True,
+    )
+
+    def action_discontinue(self):
+        self.write({"state": "discontinued"})
