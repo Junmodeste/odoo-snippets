@@ -302,3 +302,9 @@ msgstr "Livres de l'auteur"
 #: code:addons/odoo_snippets_demo/models/book.py:0
 msgid "Books by %s"
 msgstr "Livres de %s"
+
+#. module: odoo_snippets_demo
+#. odoo-python
+#: code:addons/odoo_snippets_demo/models/book.py:0
+msgid "Books still in stock cannot be deleted: %s. Archive them instead."
+msgstr "Impossible de supprimer des livres encore en stock : %s. Archivez-les plutôt."

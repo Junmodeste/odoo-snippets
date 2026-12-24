@@ -1,7 +1,7 @@
 from lxml import etree
 from psycopg2 import IntegrityError
 
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
@@ -177,6 +177,20 @@ class TestSnippets(TransactionCase):
         self.env["ir.module.module"]._load_module_terms(["odoo_snippets_demo"], ["fr_FR"])
         action_fr = self.book.with_context(lang="fr_FR").action_view_author_books()
         self.assertEqual(action_fr["name"], "Livres de Aminata Sow Fall")
+
+    def test_ondelete(self):
+        empty = self.Book.create({"name": "Épuisé", "quantity": 0})
+        # Un seul livre en stock bloque toute la suppression.
+        with self.assertRaises(UserError) as error:
+            (self.book | empty).unlink()
+        self.assertIn("Les Soleils des indépendances", str(error.exception))
+        self.assertTrue(empty.exists())
+        empty.unlink()
+        self.assertFalse(empty.exists())
+        # at_uninstall=False : pas de contrôle pendant la désinstallation du module.
+        self.patch(self.registry, "uninstalling_modules", {"odoo_snippets_demo"})
+        self.book.unlink()
+        self.assertFalse(self.book.exists())
 
     def test_onchange(self):
         with Form(self.Book) as form:
