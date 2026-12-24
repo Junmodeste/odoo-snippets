@@ -1,7 +1,7 @@
 import logging
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.osv import expression
 
 _logger = logging.getLogger(__name__)
@@ -234,3 +234,20 @@ class SnippetBook(models.Model):
             # default_author_id : un livre créé depuis cette liste reçoit l'auteur.
             "context": {"default_author_id": self.author_id.id},
         }
+
+    # --- Interdire une suppression (@api.ondelete) ---------------------------
+    # La méthode est appelée par unlink() AVANT la suppression, sur tous les
+    # livres à supprimer : une seule erreur annule tout. Préférer ce décorateur
+    # à une surcharge de unlink() : avec at_uninstall=False, le contrôle est
+    # ignoré quand on désinstalle le module (une surcharge bloquerait la
+    # désinstallation). Convention de nommage : _unlink_except_<condition>.
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_in_stock(self):
+        in_stock = self.filtered(lambda book: book.quantity > 0)
+        if in_stock:
+            raise UserError(
+                _(
+                    "Books still in stock cannot be deleted: %s. Archive them instead.",
+                    ", ".join(in_stock.mapped("display_name")),
+                )
+            )
