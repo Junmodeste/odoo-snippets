@@ -191,6 +191,21 @@ class TestSnippets(TransactionCase):
         self.book.with_context(**{MODULE_UNINSTALL_FLAG: True}).unlink()
         self.assertFalse(self.book.exists())
 
+    def test_server_action(self):
+        other = self.Book.create({"name": "Monnè", "state": "to_order"})
+        self.assertEqual(self.book.state, "available")
+        action = self.env.ref("odoo_snippets_demo.snippet_book_action_discontinue")
+        # L'action est proposée dans le menu « Action » de la liste et du formulaire.
+        bindings = self.env["ir.actions.actions"].get_bindings("snippet.book")["action"]
+        self.assertIn(action.id, [binding["id"] for binding in bindings])
+        # Exécutée comme le fait le client web : modèle et lignes cochées dans le contexte.
+        user = new_test_user(self.env, login="snippet_action", groups="base.group_user")
+        books = self.book | other
+        action.with_user(user).with_context(
+            active_model="snippet.book", active_ids=books.ids, active_id=self.book.id,
+        ).run()
+        self.assertEqual(books.mapped("state"), ["discontinued", "discontinued"])
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"

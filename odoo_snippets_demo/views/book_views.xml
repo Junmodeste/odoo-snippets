@@ -15,6 +15,8 @@
                 <field name="quantity"/>
                 <field name="total_value" sum="Total"/>
                 <field name="stock_status"/>
+                <field name="state" widget="badge" decoration-success="state == 'available'"
+                       decoration-warning="state == 'to_order'" decoration-danger="state == 'discontinued'"/>
             </list>
         </field>
     </record>
@@ -24,6 +26,10 @@
         <field name="model">snippet.book</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <!-- Barre d'état cliquable : l'utilisateur peut corriger l'état -->
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
                 <sheet>
                     <!-- Bouton intelligent : type="object" appelle la méthode
                          Python, qui renvoie l'action à ouvrir -->
@@ -82,6 +88,7 @@
                 <!-- Livres archivés : le filtre remplace le active=True implicite -->
                 <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_author" string="Author" context="{'group_by': 'author_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
             </search>
         </field>
     </record>
