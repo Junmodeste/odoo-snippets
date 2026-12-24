@@ -24,6 +24,7 @@ msgstr "Un ISBN comporte 10 ou 13 caractères."
 #. module: odoo_snippets_demo
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__author_id
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_search
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__author_id
 msgid "Author"
 msgstr "Auteur"
 
@@ -41,6 +42,7 @@ msgstr "Stock de livres"
 #: model:ir.actions.act_window,name:odoo_snippets_demo.snippet_book_action
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book_restock_wizard__book_ids
 #: model:ir.ui.menu,name:odoo_snippets_demo.snippet_book_menu
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__book_count
 msgid "Books"
 msgstr "Livres"
 
@@ -57,6 +59,7 @@ msgstr "Vérifiez l'ISBN"
 
 #. module: odoo_snippets_demo
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__company_id
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__company_id
 msgid "Company"
 msgstr "Société"
 
@@ -81,6 +84,7 @@ msgstr "Créé le"
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_res_partner__display_name
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__display_name
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book_restock_wizard__display_name
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -94,6 +98,7 @@ msgstr "Livre préféré"
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_res_partner__id
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__id
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book_restock_wizard__id
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__id
 msgid "ID"
 msgstr "ID"
 
@@ -164,6 +169,7 @@ msgstr "La quantité ne peut pas être négative."
 
 #. module: odoo_snippets_demo
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__quantity
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__quantity
 msgid "Quantity in Stock"
 msgstr "Quantité en stock"
 
@@ -231,11 +237,13 @@ msgstr "À réapprovisionner"
 
 #. module: odoo_snippets_demo
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_list
+#: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_author_report_view_list
 msgid "Total"
 msgstr "Total"
 
 #. module: odoo_snippets_demo
 #: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_book__total_value
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__total_value
 msgid "Total Value"
 msgstr "Valeur totale"
 
@@ -339,3 +347,19 @@ msgstr "Marquer comme arrêté"
 #: model_terms:ir.ui.view,arch_db:odoo_snippets_demo.snippet_book_view_kanban
 msgid "In stock:"
 msgstr "En stock :"
+
+#. module: odoo_snippets_demo
+#: model:ir.model.fields,field_description:odoo_snippets_demo.field_snippet_author_report__fan_count
+msgid "Fans"
+msgstr "Fans"
+
+#. module: odoo_snippets_demo
+#: model:ir.actions.act_window,name:odoo_snippets_demo.snippet_author_report_action
+#: model:ir.ui.menu,name:odoo_snippets_demo.snippet_author_report_menu
+msgid "Author Statistics"
+msgstr "Statistiques par auteur"
+
+#. module: odoo_snippets_demo
+#: model:ir.model,name:odoo_snippets_demo.model_snippet_author_report
+msgid "Author statistics (snippet demo)"
+msgstr "Statistiques par auteur (démo snippets)"
