@@ -6,7 +6,7 @@ from odoo.osv import expression
 
 _logger = logging.getLogger(__name__)
 
-LOW_STOCK_THRESHOLD = 5
+LOW_STOCK_THRESHOLD = 5  # valeur par défaut, modifiable dans les Paramètres (exemple 26)
 VAT_RATE = 0.18  # TVA de 18 % (Côte d'Ivoire, Sénégal) ; exemple simplifié
 
 
@@ -62,10 +62,11 @@ class SnippetBook(models.Model):
 
     @api.depends("quantity")
     def _compute_stock_status(self):
+        threshold = self._get_low_stock_threshold()
         for book in self:
             if book.quantity <= 0:
                 book.stock_status = "out"
-            elif book.quantity < LOW_STOCK_THRESHOLD:
+            elif book.quantity < threshold:
                 book.stock_status = "low"
             else:
                 book.stock_status = "ok"
@@ -78,10 +79,11 @@ class SnippetBook(models.Model):
     def _search_stock_status(self, operator, value):
         if operator not in ("=", "!=", "in", "not in"):
             raise NotImplementedError(f"Unsupported operator {operator!r} on stock_status")
+        threshold = self._get_low_stock_threshold()
         domains = {
             "out": [("quantity", "<=", 0)],
-            "low": [("quantity", ">", 0), ("quantity", "<", LOW_STOCK_THRESHOLD)],
-            "ok": [("quantity", ">=", LOW_STOCK_THRESHOLD)],
+            "low": [("quantity", ">", 0), ("quantity", "<", threshold)],
+            "ok": [("quantity", ">=", threshold)],
         }
         values = {value} if operator in ("=", "!=") else set(value)
         if operator in ("!=", "not in"):
@@ -127,8 +129,9 @@ class SnippetBook(models.Model):
     # --- Méthode appelée par l'action planifiée (data/ir_cron.xml) -----------
     @api.model
     def _cron_flag_low_stock(self):
+        threshold = self._get_low_stock_threshold()
         books = self.search([])
-        low = books.filtered(lambda b: b.quantity < LOW_STOCK_THRESHOLD)
+        low = books.filtered(lambda b: b.quantity < threshold)
         low.needs_restock = True
         (books - low).needs_restock = False
         _logger.info("Low stock check: %s book(s) to restock", len(low))
@@ -266,3 +269,17 @@ class SnippetBook(models.Model):
 
     def action_discontinue(self):
         self.write({"state": "discontinued"})
+
+    # --- Lire un réglage de la page Paramètres -------------------------------
+    # Le champ est dans models/res_config_settings.py ; sa valeur est rangée
+    # dans `ir.config_parameter`, une table clé / valeur commune à toutes les
+    # sociétés. sudo() : seuls les administrateurs peuvent lire cette table,
+    # alors que tout utilisateur affiche l'état du stock ; la clé est fixe et
+    # seul un nombre sort de la méthode.
+    # `get_param` renvoie du texte dès qu'une valeur est enregistrée : int().
+    # max(1, ...) : avec 0, un livre épuisé serait aussi « en stock ».
+    # À appeler une fois par méthode, pas une fois par livre.
+    @api.model
+    def _get_low_stock_threshold(self):
+        params = self.env["ir.config_parameter"].sudo()
+        return max(1, int(params.get_param("odoo_snippets_demo.low_stock_threshold", LOW_STOCK_THRESHOLD)))

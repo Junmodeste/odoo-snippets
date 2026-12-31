@@ -3,4 +3,7 @@
     <menuitem id="snippet_menu_root" name="Snippets" web_icon="odoo_snippets_demo,static/description/icon.png"/>
     <menuitem id="snippet_book_menu" name="Books" parent="snippet_menu_root" action="snippet_book_action"/>
     <menuitem id="snippet_author_report_menu" name="Author Statistics" parent="snippet_menu_root" action="snippet_author_report_action"/>
+    <!-- Paramètres : réservé aux administrateurs, comme l'accès au modèle -->
+    <menuitem id="snippet_settings_menu" name="Settings" parent="snippet_menu_root" sequence="100"
+              action="snippet_config_settings_action" groups="base.group_system"/>
 </odoo>

@@ -1,7 +1,7 @@
 {
     "name": "Odoo Snippets Demo",
     "summary": "Commented Odoo 18 cheat sheet as an installable module",
-    "version": "18.0.1.8.0",
+    "version": "18.0.1.9.0",
     "category": "Hidden/Tools",
     "license": "LGPL-3",
     "author": "Koffi Modeste Junior",
@@ -15,6 +15,7 @@
         "data/ir_sequence.xml",
         "views/author_report_views.xml",
         "views/book_views.xml",
+        "views/res_config_settings_views.xml",
         "views/res_partner_views.xml",
         "wizards/book_restock_wizard_views.xml",
         "report/book_report.xml",
