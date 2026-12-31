@@ -41,6 +41,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 | 24 | Vue **kanban** groupée, avec barre de progression (`<progressbar>`, `sum_field`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 | 25 | Modèle en lecture seule sur une **vue SQL** (`_auto = False`, `init()`, règle multi-société) | [models/author_report.py](odoo_snippets_demo/models/author_report.py), [vue](odoo_snippets_demo/views/author_report_views.xml) |
 | 26 | Réglage dans la page **Paramètres** (`res.config.settings`, `config_parameter`), lu avec `sudo()` | [models/res_config_settings.py](odoo_snippets_demo/models/res_config_settings.py), [vue](odoo_snippets_demo/views/res_config_settings_views.xml), [lecture](odoo_snippets_demo/models/book.py#L267) |
+| 27 | **Route HTTP** qui renvoie du JSON, protégée par une clé API (`http.Controller`, `auth="bearer"`) | [controllers/book.py](odoo_snippets_demo/controllers/book.py), [tests](odoo_snippets_demo/tests/test_controllers.py) |
 
 ![Rapport QWeb](odoo_snippets_demo/static/description/report.png)
 
@@ -54,6 +55,7 @@ Tous les exemples vivent dans le module installable `odoo_snippets_demo` (un pet
 1. Copiez `odoo_snippets_demo` dans votre chemin d'addons.
 2. Mettez à jour la liste des applications puis installez **Odoo Snippets Demo** (menu *Snippets*).
 3. Optionnel : `ODOO_URL=http://localhost:8069 ODOO_DB=ma_base ODOO_USER=admin ODOO_PASSWORD=*** python scripts/xmlrpc_client.py`
+4. Optionnel : `curl -H "Authorization: Bearer <clé API>" "http://localhost:8069/snippets/books?status=low"` (plusieurs bases : ajouter `-H "X-Odoo-Database: ma_base"`)
 
 Lancer les tests : `odoo -d test -i odoo_snippets_demo --test-enable --stop-after-init`
 
@@ -106,6 +108,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 | 24 | Grouped **kanban** view with a progress bar (`<progressbar>`, `sum_field`) | [views/book_views.xml](odoo_snippets_demo/views/book_views.xml) |
 | 25 | Read-only model on a **SQL view** (`_auto = False`, `init()`, multi-company rule) | [models/author_report.py](odoo_snippets_demo/models/author_report.py), [view](odoo_snippets_demo/views/author_report_views.xml) |
 | 26 | Option in the **Settings** page (`res.config.settings`, `config_parameter`), read with `sudo()` | [models/res_config_settings.py](odoo_snippets_demo/models/res_config_settings.py), [view](odoo_snippets_demo/views/res_config_settings_views.xml), [reading it](odoo_snippets_demo/models/book.py#L267) |
+| 27 | **HTTP route** returning JSON, protected by an API key (`http.Controller`, `auth="bearer"`) | [controllers/book.py](odoo_snippets_demo/controllers/book.py), [tests](odoo_snippets_demo/tests/test_controllers.py) |
 
 ### Requirements
 
@@ -117,6 +120,7 @@ Every example lives in the installable `odoo_snippets_demo` module (a small book
 1. Copy `odoo_snippets_demo` into your addons path.
 2. Update the apps list and install **Odoo Snippets Demo** (*Snippets* menu).
 3. Optional: `ODOO_URL=http://localhost:8069 ODOO_DB=my_db ODOO_USER=admin ODOO_PASSWORD=*** python scripts/xmlrpc_client.py`
+4. Optional: `curl -H "Authorization: Bearer <API key>" "http://localhost:8069/snippets/books?status=low"` (several databases: add `-H "X-Odoo-Database: my_db"`)
 
 ### Supported versions
 
