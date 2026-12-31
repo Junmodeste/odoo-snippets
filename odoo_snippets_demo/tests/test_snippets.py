@@ -256,6 +256,40 @@ class TestSnippets(TransactionCase):
         with self.assertRaises(AccessError):
             report.write({"quantity": 0})
 
+    def test_settings_threshold(self):
+        full = self.Book.create({"name": "Stock plein", "quantity": 8})
+        empty = self.Book.create({"name": "Épuisé", "quantity": 0})
+        books = self.book | full | empty
+        # Un simple utilisateur interne ne lit pas ir.config_parameter, mais voit le statut.
+        user = new_test_user(self.env, login="snippet_settings", groups="base.group_user")
+
+        def check(threshold, statuses):
+            # Même chemin que la page Paramètres : formulaire, puis bouton Enregistrer.
+            with Form(self.env["res.config.settings"]) as form:
+                form.snippet_low_stock_threshold = threshold
+            form.record.execute()
+            self.env.invalidate_all()  # stock_status ne dépend pas du réglage
+            as_user = books.with_user(user)
+            self.assertEqual(as_user.mapped("stock_status"), statuses)
+            # La recherche (search=) donne le même résultat que le calcul.
+            for status in ("out", "low", "ok"):
+                found = as_user.search([("id", "in", books.ids), ("stock_status", "=", status)])
+                self.assertEqual(found, as_user.filtered(lambda b, s=status: b.stock_status == s))
+            # La page Paramètres relit la valeur enregistrée.
+            self.assertEqual(Form(self.env["res.config.settings"]).snippet_low_stock_threshold, threshold)
+
+        with self.assertRaises(AccessError):
+            self.env["ir.config_parameter"].with_user(user).search([]).read(["value"])
+        self.assertEqual(Form(self.env["res.config.settings"]).snippet_low_stock_threshold, 5)
+        self.assertEqual(books.with_user(user).mapped("stock_status"), ["low", "ok", "out"])
+        check(10, ["low", "low", "out"])
+        # L'action planifiée utilise le même seuil.
+        self.Book._cron_flag_low_stock()
+        self.assertTrue(full.needs_restock)
+        check(2, ["ok", "ok", "out"])
+        # 0 : plus de « stock faible », et un livre épuisé reste épuisé.
+        check(0, ["ok", "ok", "out"])
+
     def test_onchange(self):
         with Form(self.Book) as form:
             form.name = "Allah n'est pas obligé"
