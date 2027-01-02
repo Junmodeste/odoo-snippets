@@ -71,7 +71,7 @@ Changements apportés pour Odoo 20 : les droits d'accès passent de `ir.model.ac
 
 ### Auteur
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
 
 ## English
 
@@ -134,4 +134,4 @@ Changes made for Odoo 20: access rights move from `ir.model.access.csv` to [`sec
 
 ### Author
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
