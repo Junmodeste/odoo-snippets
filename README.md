@@ -69,7 +69,7 @@ Une branche par version d'Odoo : [`20.0`](https://github.com/Junmodeste/odoo-sni
 
 ### Auteur
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
 
 ## English
 
@@ -130,4 +130,4 @@ One branch per Odoo version: [`20.0`](https://github.com/Junmodeste/odoo-snippet
 
 ### Author
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
