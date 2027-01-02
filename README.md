@@ -69,7 +69,7 @@ Cette branche : Odoo **18.0**. Autres branches : [`19.0`](https://github.com/Jun
 
 ### Auteur
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
 
 ## English
 
@@ -130,4 +130,4 @@ This branch: Odoo **18.0**. Other branches: [`19.0`](https://github.com/Junmodes
 
 ### Author
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
