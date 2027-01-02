@@ -4,7 +4,7 @@
     "version": "17.0.1.1.0",
     "category": "Hidden/Tools",
     "license": "LGPL-3",
-    "author": "Koffi Modeste Junior",
+    "author": "Modeste Junior Koffi",
     "website": "https://github.com/Junmodeste/odoo-snippets",
     "depends": ["base", "web"],
     "data": [
